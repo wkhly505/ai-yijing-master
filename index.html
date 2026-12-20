@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="AI易经命理大师——传统易学文化学习与体验原型">
+<title>AI易经命理大师</title>
+<style>
+:root{--bg:#101914;--panel:#18251d;--gold:#c9a96e;--muted:#a8b2a8;--line:#344438;--text:#f1eee5}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#26372a 0,#101914 55%);color:var(--text);font-family:system-ui,-apple-system,"Microsoft YaHei",sans-serif;min-height:100vh}
+header{padding:26px 5vw 18px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap}
+.brand{font-size:clamp(22px,3vw,32px);letter-spacing:2px;color:var(--gold);font-weight:700}.sub{color:var(--muted);font-size:13px;margin-top:6px}
+.tag{border:1px solid #776344;border-radius:30px;padding:7px 12px;color:#dfc797;font-size:12px}
+main{max-width:1120px;margin:30px auto;padding:0 20px}.intro{padding:25px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(130deg,#1d2b21,#17221b);margin-bottom:22px}
+h1{font-size:clamp(23px,4vw,36px);margin:0 0 10px;color:#f2dfb5}.intro p{color:#c1c9bd;line-height:1.8;margin:0;max-width:780px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}.card{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:20px;min-height:145px}.card h2{font-size:18px;color:var(--gold);margin:0 0 9px}.card p{font-size:14px;color:var(--muted);line-height:1.7;margin:0 0 14px}
+button{background:#b89458;color:#171b15;border:0;border-radius:9px;padding:10px 15px;font-weight:700;cursor:pointer}button:hover{filter:brightness(1.08)}button.secondary{background:transparent;border:1px solid #7f704f;color:#e6d2a7}
+.panel{display:none;margin-top:18px;padding:22px;background:#17231c;border:1px solid var(--line);border-radius:15px}.panel.active{display:block}.panel h2{color:var(--gold);margin-top:0}
+input,select,textarea{width:100%;padding:11px;margin:7px 0 14px;border:1px solid var(--line);border-radius:8px;background:#0f1913;color:var(--text)}label{color:#d8d9ce;font-size:14px}.result{padding:14px;border-left:3px solid var(--gold);background:#202d24;border-radius:7px;line-height:1.8;margin-top:15px}
+.notice{font-size:12px;color:#aeb7aa;line-height:1.7;margin-top:22px;border-top:1px solid var(--line);padding-top:16px}footer{text-align:center;color:#829084;font-size:12px;padding:28px}
+</style>
+</head>
+<body>
+<header><div><div class="brand">☯ AI易经命理大师</div><div class="sub">传统易学文化 · 学习 · 体验</div></div><span class="tag">体验原型 · 非专业预测工具</span></header>
+<main>
+<section class="intro"><h1>以易为镜，观照生活</h1><p>将传统易学文化整理为清晰、易用的数字体验。当前版本提供功能入口与基础交互演示；正式排盘、完整卦库及 AI 解读服务仍在开发中。</p></section>
+<section class="grid">
+<article class="card"><h2>☯ 在线起卦</h2><p>体验随机生成卦象的交互流程，了解阴阳爻的基本概念。</p><button onclick="show('gua')">开始体验</button></article>
+<article class="card"><h2>📖 六十四卦</h2><p>规划中的卦象知识库，后续补充经文、卦辞、爻辞及注释。</p><button class="secondary" onclick="show('library')">查看说明</button></article>
+<article class="card"><h2>🧭 八字排盘</h2><p>输入出生信息的界面原型，尚未接入节气历法与排盘算法。</p><button class="secondary" onclick="show('bazi')">打开表单</button></article>
+<article class="card"><h2>🌿 梅花易数</h2><p>规划时间起卦、数字起卦及卦象解释模块。</p><button class="secondary" onclick="show('meihua')">查看规划</button></article>
+<article class="card"><h2>⭐ 紫微斗数</h2><p>规划命盘展示、宫位说明与传统文化知识模块。</p><button class="secondary" onclick="show('ziwei')">查看规划</button></article>
+<article class="card"><h2>💬 AI易学对话</h2><p>规划易学术语问答与经典文化解释，当前未连接真实 AI 服务。</p><button class="secondary" onclick="show('ai')">查看说明</button></article>
+</section>
+<section id="gua" class="panel"><h2>在线起卦 · 随机演示</h2><p>点击按钮生成六条随机阴阳爻。此处仅演示界面，不代表传统六爻完整起卦流程，也不提供占断结论。</p><button onclick="toss()">生成演示卦象</button><div id="guaResult" class="result">尚未生成。</div></section>
+<section id="library" class="panel"><h2>六十四卦知识库</h2><p>正式版本将按六十四卦逐一整理卦名、卦象、卦辞、爻辞、象传及白话说明。古籍原文与现代注释将分别核实来源及商业使用授权。目前尚未接入完整内容。</p></section>
+<section id="bazi" class="panel"><h2>八字排盘 · 表单原型</h2><label>出生日期</label><input type="date" id="birth"><label>出生时间</label><input type="time" id="birthtime"><label>出生地（城市）</label><input id="city" placeholder="例如：上海"><button onclick="document.getElementById('baziResult').textContent='已收到表单演示信息。当前尚未接入历法换算及八字排盘引擎。'">提交演示</button><div id="baziResult" class="result">此表单暂不保存或上传数据。</div></section>
+<section id="meihua" class="panel"><h2>梅花易数</h2><p>后续开发：时间起卦、数字起卦、体用关系、互卦与变卦展示。当前为功能规划页。</p></section>
+<section id="ziwei" class="panel"><h2>紫微斗数</h2><p>后续开发：历法转换、命盘排布、十二宫及星曜解释。流派规则需要先确定并验证，当前为功能规划页。</p></section>
+<section id="ai" class="panel"><h2>AI易学对话</h2><p>正式版将由服务端调用 AI 模型，并以可核验的结构化排盘结果作为解释依据。当前没有连接模型，也不会收集或发送对话内容。</p></section>
+<p class="notice">重要提示：本项目是传统文化学习与体验原型，不构成科学预测或专业意见。不得将其用于医疗、法律、投资等重大决策。当前随机起卦仅为交互演示；八字、梅花易数、紫微斗数及 AI 解读均未实现正式算法或服务。</p>
+</main><footer>© AI易经命理大师 · 体验原型</footer>
+<script>
+function show(id){document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');document.getElementById(id).scrollIntoView({behavior:'smooth',block:'nearest'})}
+function toss(){const lines=Array.from({length:6},(_,i)=>Math.random()<.5?'⚋ 阴爻':'⚊ 阳爻');document.getElementById('guaResult').innerHTML=lines.map((v,i)=>(i+1)+'（自下而上）：'+v).join('<br>')+'<br><small>随机演示结果，不是正式占卜。</small>'}
+</script>
+</body></html>
