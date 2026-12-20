@@ -15,7 +15,7 @@ h1{font-size:clamp(23px,4vw,36px);margin:0 0 10px;color:#f2dfb5}.intro p{color:#
 button{background:#b89458;color:#171b15;border:0;border-radius:9px;padding:10px 15px;font-weight:700;cursor:pointer}button:hover{filter:brightness(1.08)}button.secondary{background:transparent;border:1px solid #7f704f;color:#e6d2a7}
 .panel{display:none;margin-top:18px;padding:22px;background:#17231c;border:1px solid var(--line);border-radius:15px}.panel.active{display:block}.panel h2{color:var(--gold);margin-top:0}
 input,select,textarea{width:100%;padding:11px;margin:7px 0 14px;border:1px solid var(--line);border-radius:8px;background:#0f1913;color:var(--text)}label{color:#d8d9ce;font-size:14px}.result{padding:14px;border-left:3px solid var(--gold);background:#202d24;border-radius:7px;line-height:1.8;margin-top:15px}
-.hex-lines{display:flex;flex-direction:column-reverse;gap:7px;margin:16px 0}.hex-line{display:flex;align-items:center;gap:10px;font-size:13px;color:#d7d9cf}.yao{width:104px;height:12px;display:flex;gap:8px}.yao span{height:12px;background:var(--gold);flex:1;border-radius:2px}.yao.broken span:first-child,.yao.broken span:last-child{background:var(--gold)}.yao.broken span:nth-child(2){background:transparent}.moving{color:#e5bd76;font-weight:700}.two-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}.hex-card{border:1px solid var(--line);background:#1b2920;border-radius:10px;padding:12px}.hex-card strong{color:#edcf91}.small{font-size:12px;color:var(--muted)}.library-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:8px}.hex-item{padding:10px;border:1px solid var(--line);border-radius:8px;background:#1b2920;font-size:13px}.hex-item strong{color:var(--gold);margin-right:5px}
+.hex-lines{display:flex;flex-direction:column-reverse;gap:7px;margin:16px 0}.hex-line{display:flex;align-items:center;gap:10px;font-size:13px;color:#d7d9cf}.yao{width:104px;height:12px;display:flex;gap:8px}.yao span{height:12px;background:var(--gold);flex:1;border-radius:2px}.yao.yang span{width:100%;flex:1}.yao.yin span{width:calc(50% - 4px);flex:1}.moving{color:#e5bd76;font-weight:700}.two-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}.hex-card{border:1px solid var(--line);background:#1b2920;border-radius:10px;padding:12px}.hex-card strong{color:#edcf91}.small{font-size:12px;color:var(--muted)}.library-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:8px}.hex-item{padding:10px;border:1px solid var(--line);border-radius:8px;background:#1b2920;font-size:13px}.hex-item strong{color:var(--gold);margin-right:5px}.hex-item button{margin-top:9px;padding:7px 10px;font-size:12px}.hex-detail-lines{display:flex;gap:8px;align-items:center;margin:7px 0}.hex-detail-lines .yao{width:85px}
 .notice{font-size:12px;color:#aeb7aa;line-height:1.7;margin-top:22px;border-top:1px solid var(--line);padding-top:16px}footer{text-align:center;color:#829084;font-size:12px;padding:28px}
 </style></head>
 <body>
@@ -31,7 +31,7 @@ input,select,textarea{width:100%;padding:11px;margin:7px 0 14px;border:1px solid
 <article class="card"><h2>💬 AI易学对话</h2><p>规划易学术语问答与经典文化解释，当前未连接真实 AI。</p><button class="secondary" onclick="show('ai')">查看说明</button></article>
 </section>
 <section id="gua" class="panel"><h2>六爻起卦 · 三钱法</h2><p>模拟三枚钱币连续投掷六次。每次三枚钱币正反面合计为 6、7、8 或 9；第 1 次为初爻（最下方），第 6 次为上爻（最上方）。</p><button onclick="toss()">投掷六次，生成卦象</button><div id="guaResult" class="result">尚未起卦。点击上方按钮开始。</div></section>
-<section id="library" class="panel"><h2>六十四卦索引</h2><p class="small">按通行周易卦序排列。此处提供卦名和上下卦索引，完整经文及现代注释需另行校勘和核实授权。</p><input id="hexSearch" placeholder="搜索卦名或序号，例如：乾、既济、1" oninput="renderLibrary()"><div id="hexLibrary" class="library-grid"></div></section>
+<section id="library" class="panel"><h2>六十四卦索引</h2><p class="small">按通行周易卦序排列。此处提供卦名和上下卦索引，完整经文及现代注释需另行校勘和核实授权。</p><input id="hexSearch" placeholder="搜索卦名或序号，例如：乾、既济、1" oninput="renderLibrary()"><div id="hexLibrary" class="library-grid"></div></section><section id="hexDetail" class="panel"><button class="secondary" onclick="show('library')">返回卦库</button><div id="hexDetailContent"></div></section>
 <section id="bazi" class="panel"><h2>八字排盘 · 表单原型</h2><label>出生日期</label><input type="date" id="birth"><label>出生时间</label><input type="time" id="birthtime"><label>出生地（城市）</label><input id="city" placeholder="例如：上海"><button onclick="document.getElementById('baziResult').textContent='表单交互正常。当前尚未接入节气换算、时区处理及四柱排盘算法。'">提交演示</button><div id="baziResult" class="result">此表单暂不保存或上传数据。</div></section>
 <section id="meihua" class="panel"><h2>梅花易数</h2><p>后续开发：时间起卦、数字起卦、体用关系、互卦与变卦展示。当前为功能规划页。</p></section>
 <section id="ziwei" class="panel"><h2>紫微斗数</h2><p>后续开发：历法转换、命盘排布、十二宫及星曜解释。流派规则需要先确定并验证，当前为功能规划页。</p></section>
@@ -70,7 +70,7 @@ function toss(){
  for(let i=0;i<6;i++){const coins=Array.from({length:3},()=>Math.random()<.5?2:3);const value=coins.reduce((a,b)=>a+b,0);lines.push({value,yang:value===7||value===9,moving:value===6||value===9,changed:value===6||value===8});}
  const primary=lines.map(x=>x.yang);const changed=lines.map(x=>x.moving?!x.yang:x.yang);
  const a=findHex(primary),b=findHex(changed);
- const row=(line,i)=>'<div class="hex-line"><span>第'+(i+1)+'爻</span><span class="yao '+(line.yang?'':'broken')+'"><span></span><span></span><span></span></span><span>'+(line.value===6?'老阴 · 6':line.value===7?'少阳 · 7':line.value===8?'少阴 · 8':'老阳 · 9')+'</span>'+(line.moving?'<span class="moving">动爻</span>':'')+'</div>';
+ const row=(line,i)=>'<div class="hex-line"><span>第'+(i+1)+'爻</span><span class="yao '+(line.yang?'yang':'yin')+'">'+(line.yang?'<span></span>':'<span></span><span></span>')+'</span><span>'+(line.value===6?'老阴 · 6':line.value===7?'少阳 · 7':line.value===8?'少阴 · 8':'老阳 · 9')+'</span>'+(line.moving?'<span class="moving">动爻</span>':'')+'</div>';
  const linesHtml=lines.map(row).join('');
  const result='<div><strong>六次投掷结果（从初爻到上爻）</strong><div class="hex-lines">'+linesHtml+'</div></div><div class="two-cols"><div class="hex-card"><div class="small">本卦 · 第'+a[0]+'卦</div><strong>'+a[1]+'</strong><p>上卦：'+a[2]+'　下卦：'+a[3]+'</p></div><div class="hex-card"><div class="small">变卦 · 第'+b[0]+'卦</div><strong>'+b[1]+'</strong><p>上卦：'+b[2]+'　下卦：'+b[3]+'</p></div></div><p class="small">动爻：'+(lines.map((x,i)=>x.moving?'第'+(i+1)+'爻':'').filter(Boolean).join('、')||'无')+'。本页面计算卦象结构，不自动给出吉凶判断。</p>';
  document.getElementById('guaResult').innerHTML=result;
@@ -78,6 +78,14 @@ function toss(){
 function renderLibrary(){
  const q=(document.getElementById('hexSearch')?.value||'').trim();
  const filtered=hexagrams.filter(h=>!q||String(h[0]).includes(q)||h[1].includes(q));
- document.getElementById('hexLibrary').innerHTML=filtered.map(h=>'<div class="hex-item"><strong>'+h[0]+'</strong>'+h[1]+'<div class="small">上'+h[2]+' · 下'+h[3]+'</div></div>').join('')||'<p class="small">没有找到匹配卦名。</p>';
+ document.getElementById('hexLibrary').innerHTML=filtered.map(h=>'<div class="hex-item"><strong>'+h[0]+'</strong>'+h[1]+'<div class="small">上'+h[2]+' · 下'+h[3]+'</div><button class="secondary" onclick="openHex('+h[0]+')">查看详情</button></div>').join('')||'<p class="small">没有找到匹配卦名。</p>';
+}
+function openHex(number){
+ const h=hexagrams.find(x=>x[0]===number);if(!h)return;
+ const bits=trigramBits[h[3]] | (trigramBits[h[2]]<<3);
+ const lineNames=['初','二','三','四','五','上'];
+ const lineRows=Array.from({length:6},(_,i)=>{const yang=(bits>>i)&1;return '<div class="hex-detail-lines"><span style="width:36px">第'+lineNames[i]+'爻</span><span class="yao '+(yang?'yang':'yin')+'">'+(yang?'<span></span>':'<span></span><span></span>')+'</span><span class="small">'+(yang?'阳爻':'阴爻')+'</span></div>';}).join('');
+ document.getElementById('hexDetailContent').innerHTML='<h2>第'+h[0]+'卦 · '+h[1]+'</h2><div class="two-cols"><div class="hex-card"><div class="small">上卦</div><strong>'+h[2]+'（'+trigrams.find(t=>t.name===h[2]).element+'）</strong></div><div class="hex-card"><div class="small">下卦</div><strong>'+h[3]+'（'+trigrams.find(t=>t.name===h[3]).element+'）</strong></div></div><div class="hex-card" style="margin-top:12px"><strong>六爻结构（自下而上）</strong>'+lineRows+'</div><div class="result"><strong>经文与注释</strong><p>本版本先展示卦序、上下卦和六爻结构。卦辞、爻辞及象传正在按可靠底本逐条校勘，核对完成后再加入，避免混用不同版本。</p><p class="small">参考底本：维基文库《周易》通行本。此处暂不复制现代注释。</p><a href="https://zh.wikisource.org/zh-hans/周易" target="_blank" rel="noopener" style="color:#e6d2a7">查阅《周易》原文与六十四卦速查表 ↗</a></div>';
+ show('hexDetail');
 }
 </script></body></html>
